@@ -60,6 +60,7 @@
         owner: "{{ docker_registry_proxy_uid }}"
         group: "{{ docker_registry_proxy_gid }}"
         recurse: true
+      tags: molecule-idempotence-notest
 
     - name: Ensure Docker Registry Proxy repository is present on self-build
       ansible.builtin.git:

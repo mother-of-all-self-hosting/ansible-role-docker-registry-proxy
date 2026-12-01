@@ -1,5 +1,6 @@
-# SPDX-FileCopyrightText: 2023 - 2025 Slavi Pantaleev
+# SPDX-FileCopyrightText: 2023-2025 Slavi Pantaleev
 # SPDX-FileCopyrightText: 2024 Nikita Chernyi
+# SPDX-FileCopyrightText: 2026 Suguru Hirahara
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
@@ -115,6 +116,9 @@
     mode: "0644"
   register: docker_registry_proxy_systemd_service_result
 
+- name: Determine whether Docker Registry Proxy container is stale
+  ansible.builtin.include_tasks: "{{ role_path }}/tasks/util/determine_container_staleness.yml"
+
 - name: Determine whether Docker Registry Proxy needs a restart
   ansible.builtin.set_fact:
     docker_registry_proxy_restart_necessary: >-
@@ -126,4 +130,5 @@
         or docker_registry_proxy_network_creation_result_ansible_module.changed | default(false)
         or docker_registry_proxy_network_creation_result_command.changed | default(false)
         or docker_registry_proxy_systemd_service_result.changed | default(false)
+        or docker_registry_proxy_container_stale | bool
       }}

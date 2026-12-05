@@ -29,6 +29,12 @@
     - docker_registry_proxy_uid
     - docker_registry_proxy_gid
 
+- name: Fail if Docker Registry Proxy architecture is not supported
+  ansible.builtin.fail:
+    msg: >-
+      Your configuration specifies a CPU architecture (`{{ docker_registry_proxy_architecture }}`) which is not currently supported.
+  when: "docker_registry_proxy_architecture not in ['amd64', 'arm64']"
+
 - name: Run if Traefik is enabled
   when: docker_registry_proxy_container_labels_traefik_enabled | bool
   block:
